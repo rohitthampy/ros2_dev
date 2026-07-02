@@ -4,8 +4,8 @@ set -e
 echo "=== Configuring ROS 2 Environment ==="
 
 # Safely source ROS 2 Rolling if not already present
-if ! grep -q "source /opt/ros/rolling/setup.bash" ~/.bashrc; then
-    echo "source /opt/ros/rolling/setup.bash" >> ~/.bashrc
+if ! grep -q "source /opt/ros/lyrical/setup.bash" ~/.bashrc; then
+    echo "source /opt/ros/lyrical/setup.bash" >> ~/.bashrc
     echo "Added ROS 2 sourcing to .bashrc"
 fi
 

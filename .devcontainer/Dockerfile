@@ -1,4 +1,4 @@
-FROM osrf/ros:rolling-desktop-full
+FROM osrf/ros:lyrical-desktop-full
 
 ARG USERNAME=docker-user
 ARG USER_UID=1000
