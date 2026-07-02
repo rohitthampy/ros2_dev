@@ -1,5 +1,5 @@
 {
-    "name": "ros2 rolling dev",
+    "name": "ros2 jazzy dev",
     "dockerFile": "Dockerfile",
     "initializeCommand": "xhost +local:",
     "remoteUser": "docker-user",
