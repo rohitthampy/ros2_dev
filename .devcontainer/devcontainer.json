@@ -1,0 +1,38 @@
+{
+    "name": "ros2 rolling dev",
+    "dockerFile": "Dockerfile",
+    "initializeCommand": "xhost +local:",
+    "remoteUser": "docker-user",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python", 
+                "ms-vscode.cpptools"
+            ],
+            "settings": {
+                "remote.autoForwardPorts": false,
+                "terminal.integrated.defaultProfile.linux": "bash"
+            }
+        }
+    },
+    "runArgs": [
+        "--network=host",
+        "-e", "DISPLAY=${env:DISPLAY}",
+        "-v", "/tmp/.X11-unix:/tmp/.X11-unix",
+        //"--runtime=nvidia" // To use with nvidia graphics card. Make sure you have installed nvidia-container-tookit before uncommenting this.
+    ],
+    "containerEnv": {
+        "DISPLAY": "${localEnv:DISPLAY}"
+    },
+    
+    
+    "workspaceMount": "source=${localWorkspaceFolder},target=/${localWorkspaceFolderBasename},type=bind",
+    "workspaceFolder": "/${localWorkspaceFolderBasename}",
+
+    "mounts": [
+        "source=${localEnv:HOME}${localEnv:USERPROFILE}/.bash_history,target=/home/docker-user/.bash_history,type=bind"
+    ],
+
+
+    "postCreateCommand": "bash .devcontainer/setup.sh"
+}
